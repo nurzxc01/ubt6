@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕНТ Дайындық - Бірыңғай Ұлттық Тестілеу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#home" class="logo">ЕНТ Дайындық</a>
+            <button class="nav-toggle" aria-label="Мәзір">☰</button>
+            <ul class="nav-menu">
+                <li><a href="#home">Басты бет</a></li>
+                <li><a href="#mock-test">Сынақ тест</a></li>
+                <li><a href="#subjects">Пәндер</a></li>
+                <li><a href="#combinations">Комбинация</a></li>
+                <li><a href="#materials">Материалдар</a></li>
+                <li><a href="#career-test">Мамандық тесті</a></li>
+                <li><a href="#progress">Прогресс</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Басты бет -->
+        <section id="home" class="section hero">
+            <div class="container">
+                <h1>ЕНТ-ға дайындалыңыз</h1>
+                <p class="hero-subtitle">9–11 сынып оқушылары үшін Бірыңғай Ұлттық Тестілеуге толық дайындық платформасы</p>
+                <a href="#mock-test" class="btn btn-primary btn-lg">Дайындықты бастау</a>
+                <p class="hero-desc">Барлық пәндер бойынша тесттер, тақырыптар және сынақ тесттері. Қазақстанның ең кеңінен таралған университеттеріне түсу үшін дайындалыңыз.</p>
+                <div class="feature-cards">
+                    <div class="card feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3>Барлық пәндер</h3>
+                        <p>15+ пән бойынша материалдар</p>
+                    </div>
+                    <div class="card feature-card">
+                        <span class="feature-icon">⏱️</span>
+                        <h3>Сынақ тесті</h3>
+                        <p>Шынайы ЕНТ форматында</p>
+                    </div>
+                    <div class="card feature-card">
+                        <span class="feature-icon">📊</span>
+                        <h3>Прогресс бақылау</h3>
+                        <p>Нәтижелеріңізді қадағалаңыз</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Пробный ЕНТ -->
+        <section id="mock-test" class="section">
+            <div class="container">
+                <h2>Пробный ЕНТ</h2>
+                <p class="section-desc">140 ұпайдан тұратын толық сынақ тесті. Таймер, кездейсоқ сұрақтар және егжей-тегжейлі нәтижелер.</p>
+                <div id="mock-test-start" class="mock-start card">
+                    <p class="mock-info">ЕНТ форматы: 40 міндетті + 80 профильдік = 120 сұрақ • Уақыт: 4 сағат • Максимум: 140 ұпай</p>
+                    <p class="mock-structure">Міндетті: Қазақстан тарихы (20) + Оқу сауаттылығы (10) + Математикалық сауаттылық (10)</p>
+                    <p class="mock-levels">Деңгейлер: 50% А (жеңіл) • 30% В (орташа) • 20% С (қиын)</p>
+                    <div class="profile-select">
+                        <label>Профильдік пән 1: <select id="profile1"><option value="mathematics">Математика</option><option value="physics">Физика</option><option value="biology">Биология</option><option value="chemistry">Химия</option><option value="geography">География</option><option value="world_history">Дүниежүзі тарихы</option><option value="english">Ағылшын тілі</option><option value="kazakh_language">Қазақ тілі</option><option value="russian_language">Орыс тілі</option><option value="kazakh_literature">Қазақ әдебиеті</option><option value="russian_literature">Орыс әдебиеті</option><option value="informatics">Информатика</option></select></label>
+                        <label>Профильдік пән 2: <select id="profile2"><option value="physics">Физика</option><option value="mathematics">Математика</option><option value="biology">Биология</option><option value="chemistry">Химия</option><option value="geography">География</option><option value="world_history">Дүниежүзі тарихы</option><option value="english">Ағылшын тілі</option><option value="kazakh_language">Қазақ тілі</option><option value="russian_language">Орыс тілі</option><option value="kazakh_literature">Қазақ әдебиеті</option><option value="russian_literature">Орыс әдебиеті</option><option value="informatics">Информатика</option></select></label>
+                    </div>
+                    <div class="start-section-select">
+                        <label>Қай пәннен бастау? <select id="start-section">
+                            <option value="0">Қазақстан тарихы (1–20)</option>
+                            <option value="1">Оқу сауаттылығы (21–30)</option>
+                            <option value="2">Математикалық сауаттылық (31–40)</option>
+                            <option value="3" id="start-section-p1">Профиль 1 (41–80)</option>
+                            <option value="4" id="start-section-p2">Профиль 2 (81–120)</option>
+                        </select></label>
+                    </div>
+                    <button class="btn btn-primary" id="start-mock-btn">Тестті бастау (120 сұрақ)</button>
+                </div>
+                <div id="mock-test-area" class="mock-test-area hidden">
+                    <div class="test-header">
+                        <div class="timer" id="mock-timer">04:00:00</div>
+                        <div class="question-counter" id="question-counter">1 / 120</div>
+                        <div class="section-nav">
+                            <label>Бөлімге өту: <select id="section-jump"></select></label>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="finish-mock-btn">Аяқтау</button>
+                    </div>
+                    <div class="test-content">
+                        <div id="mock-questions"></div>
+                        <div class="test-nav">
+                            <button class="btn btn-secondary" id="prev-question">◀ Алдыңғы</button>
+                            <button class="btn btn-primary" id="next-question">Келесі ▶</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="mock-results" class="mock-results hidden"></div>
+            </div>
+        </section>
+
+        <!-- 3. Пәндер -->
+        <section id="subjects" class="section">
+            <div class="container">
+                <h2>Пәндер</h2>
+                <p class="section-desc">Әр пән бойынша тақырыптар мен практикалық тесттер</p>
+                <div class="subjects-grid" id="subjects-grid"></div>
+                <div id="subject-detail" class="subject-detail hidden">
+                    <button class="btn btn-secondary btn-sm back-btn" id="back-to-subjects">← Пәндер тізімі</button>
+                    <div id="subject-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Пәндер комбинациясы -->
+        <section id="combinations" class="section">
+            <div class="container">
+                <h2>Пәндер комбинациясы</h2>
+                <p class="section-desc">Сіздің мамандығыңызға сәйкес пәндер комбинациясын таңдаңыз</p>
+                <div class="combinations-grid">
+                    <div class="card combo-card" data-combo="math-physics">
+                        <h3>Математика + Физика</h3>
+                        <p>Инженерия, IT мамандықтары</p>
+                    </div>
+                    <div class="card combo-card" data-combo="bio-chem">
+                        <h3>Биология + Химия</h3>
+                        <p>Медицина, фармацевтика</p>
+                    </div>
+                    <div class="card combo-card" data-combo="geo-history">
+                        <h3>География + Дүниежүзі тарихы</h3>
+                        <p>Халықаралық қатынастар</p>
+                    </div>
+                    <div class="card combo-card" data-combo="eng-history">
+                        <h3>Ағылшын тілі + Дүниежүзі тарихы</h3>
+                        <p>Тіл мамандықтары</p>
+                    </div>
+                    <div class="card combo-card" data-combo="info-math">
+                        <h3>Информатика + Математика</h3>
+                        <p>Программалық жасақтама</p>
+                    </div>
+                </div>
+                <div id="combo-detail" class="combo-detail hidden"></div>
+            </div>
+        </section>
+
+        <!-- 5. Дайындық материалдары -->
+        <section id="materials" class="section">
+            <div class="container">
+                <h2>Дайындық материалдары</h2>
+                <p class="section-desc">Әр пән бойынша тақырыптар мен конспектілер</p>
+                <div id="materials-content"></div>
+            </div>
+        </section>
+        <div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://t.me/+h0dOtMtOIGkwMjMy" 
+       target="_blank" 
+       style="display: inline-block; 
+              padding: 12px 25px; 
+              background-color: #3498db; 
+              color: #ffffff; 
+              text-decoration: none; 
+              border-radius: 8px; 
+              font-family: Arial, sans-serif; 
+              font-size: 16px; 
+              font-weight: bold;
+              box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+              transition: 0.3s;">
+       Сабақты ашу
+    </a>
+</div>
+
+        <!-- 6. Мамандық таңдау тесті -->
+        <section id="career-test" class="section">
+            <div class="container">
+                <h2>Мамандық таңдау тесті</h2>
+                <p class="section-desc">Қай мамандық сізге жарасады? Қысқа тест арқылы біліңіз</p>
+                <div id="career-start" class="career-start card">
+                    <p>15 сұрақ жауап беріңіз — сізге жарайтын мамандықтарды анықтаңыз</p>
+                    <button class="btn btn-primary" id="start-career-btn">Тестті бастау</button>
+                </div>
+                <div id="career-test-area" class="career-test-area hidden">
+                    <div id="career-questions"></div>
+                    <div class="test-nav">
+                        <button class="btn btn-secondary" id="prev-career">◀ Алдыңғы</button>
+                        <button class="btn btn-primary" id="next-career">Келесі ▶</button>
+                    </div>
+                </div>
+                <div id="career-results" class="career-results hidden"></div>
+            </div>
+        </section>
+
+        <!-- 7. Прогресс -->
+        <section id="progress" class="section">
+            <div class="container">
+                <h2>Менің прогрессім</h2>
+                <p class="section-desc">Тесттер мен нәтижелеріңізді қадағалаңыз</p>
+                <div class="progress-stats">
+                    <div class="card progress-card">
+                        <span class="progress-value" id="stat-completed">0</span>
+                        <span class="progress-label">Өтілген тесттер</span>
+                    </div>
+                    <div class="card progress-card">
+                        <span class="progress-value" id="stat-best">0</span>
+                        <span class="progress-label">Ең жақсы ұпай</span>
+                    </div>
+                    <div class="card progress-card">
+                        <span class="progress-value" id="stat-average">0%</span>
+                        <span class="progress-label">Орташа нәтиже</span>
+                    </div>
+                </div>
+                <div class="card progress-chart-container">
+                    <h3>Соңғы нәтижелер</h3>
+                    <div id="progress-chart"></div>
+                    <p id="no-progress-msg" class="muted">Әзірге нәтижелер жоқ. Тест тапсырыңыз!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>ЕНТ Дайындық — 9–11 сынып оқушылары үшін</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+
+const SUPABASE_URL = "https://wqgwebdjnrqgurvwaqxm.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndxZ3dlYmRqbnJxZ3VydndhcXhtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0ODA3ODMsImV4cCI6MjA4OTA1Njc4M30.nqXoaBDb6erj_C12HBgE_hCS3LhqII_-rxP8ANPaT90";
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function checkAuth() {
+
+ const { data: { user } } = await supabaseClient.auth.getUser();
+
+ if(!user){
+   window.location.href = "login.html";
+ }
+
+}
+
+checkAuth();
+
+</script>
+    <script src="script.js"></script>
+</body>
+</html>

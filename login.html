@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: #141414;
+            --accent: #00ff88; /* Ярко-зеленый неон */
+            --text: #ffffff;
+            --shadow: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* Декоративные круги на фоне */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-20%, -20%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* Сама форма */
+        .login-container {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border: 3px solid var(--text);
+            box-shadow: 12px 12px 0px var(--shadow); /* Жесткая тень */
+            width: 100%;
+            max-width: 380px;
+            transform: rotate(-1deg); /* Легкий наклон для стиля */
+            transition: all 0.3s ease;
+        }
+
+        .login-container:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 18px 18px 0px var(--shadow);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin: 0 0 30px 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            border-bottom: 5px solid var(--accent);
+            display: inline-block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #1f1f1f;
+            border: 2px solid var(--text);
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            background: var(--text);
+            color: var(--bg);
+            box-shadow: 5px 5px 0px var(--accent);
+        }
+
+        /* Кнопка в стиле Brutalism */
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background: var(--accent);
+            color: var(--bg);
+            border: 3px solid var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px var(--shadow);
+            transition: all 0.1s;
+        }
+
+        button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px var(--shadow);
+        }
+
+        button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px var(--shadow);
+        }
+
+        #error-msg {
+            margin-top: 20px;
+            background: #ff4444;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            border: 2px solid black;
+            display: none;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-circle" style="width: 400px; height: 400px; background: var(--accent); top: -100px; left: -100px;"></div>
+<div class="bg-circle" style="width: 300px; height: 300px; background: #6000ff; bottom: -50px; right: -50px;"></div>
+
+<div class="login-container">
+    <h2>LOGIN</h2>
+    
+    <div class="input-group">
+        <label>User Email</label>
+        <input id="email" type="email" placeholder="example@mail.com">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="••••••••">
+    </div>
+
+    <button id="loginBtn" onclick="login()">Enter System →</button>
+    
+    <div id="error-msg">ACCESS DENIED</div>
+</div>
+
+<script>
+    const SUPABASE_URL = "https://wqgwebdjnrqgurvwaqxm.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndxZ3dlYmRqbnJxZ3VydndhcXhtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0ODA3ODMsImV4cCI6MjA4OTA1Njc4M30.nqXoaBDb6erj_C12HBgE_hCS3LhqII_-rxP8ANPaT90";
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function login() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const errorMsg = document.getElementById("error-msg");
+        const btn = document.getElementById("loginBtn");
+
+        btn.innerText = "WAIT...";
+        errorMsg.style.display = "none";
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            errorMsg.style.display = "block";
+            btn.innerText = "TRY AGAIN";
+        } else {
+            window.location.href = "index.html";
+        }
+    }
+</script>
+
+</body>
+</html>
